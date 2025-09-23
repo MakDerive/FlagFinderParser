@@ -29,7 +29,7 @@ public class FlagFinder {
                 ArrayList<String> tokens = getTokens();
                 for (String token : tokens) {
                     String BASE_URL = "http://194.87.94.159/share/?token=" + token;
-                    Downloader downloader = new Downloader(BASE_URL, DOWNLOAD_DIR);
+                    Downloader downloader = new Downloader(BASE_URL, DOWNLOAD_DIR,token);
                     downloader.downoadFiles();
                     File folder = new File(DOWNLOAD_DIR);
                     File[] files = folder.listFiles();

@@ -24,6 +24,7 @@ public class Downloader {
 
     private String BASE_URL;
     private String DOWNLOAD_DIR;
+    private String token;
 
 
 
@@ -67,7 +68,7 @@ public class Downloader {
                     href = url + (url.endsWith("/") ? "" : "/") + href;
                 }
             }
-            href = href.replace("http://194.87.94.159/share/?token=SuperSecretToken123","http://194.87.94.159/share/");
+            href = href.replace("http://194.87.94.159/share/?token=" + token,"http://194.87.94.159/share/");
             links.add(href);
         }
 
