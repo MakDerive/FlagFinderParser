@@ -8,9 +8,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashSet;
-import java.util.List;
 
 public class FlagFinder {
 
@@ -66,9 +64,9 @@ public class FlagFinder {
             try (BufferedReader reader = Files.newBufferedReader(flagsFile.toPath(), StandardCharsets.UTF_8)) {
                 String line;
                 while ((line = reader.readLine()) != null) {
-                    String[] parts = line.split("\\s+", 2);
+                    String[] parts = line.split(" ");
                     if (parts.length > 0) {
-                        flags.add(parts[0].trim());
+                        flags.add(parts[0]);
                     }
                 }
                 System.out.println("Загружено " + flags.size() + " существующих флагов");
@@ -80,7 +78,6 @@ public class FlagFinder {
 
     private static void readFileAndSaveNewFlags(HashSet<String> flags, Path filePath, String fileName) {
         boolean foundNewFlag = false;
-
         try (BufferedReader reader = Files.newBufferedReader(filePath, StandardCharsets.UTF_8)) {
             String line;
             while ((line = reader.readLine()) != null) {
@@ -106,7 +103,6 @@ public class FlagFinder {
     private static void saveFlagToFile(String flag, String fileName) {
         try (FileWriter writer = new FileWriter(FLAGS_FILE, true)) {
             writer.write(flag + " [" + fileName + "]" + System.lineSeparator());
-            writer.flush();
         } catch (IOException e) {
             System.err.println("Ошибка при записи флага в файл: " + e.getMessage());
         }
@@ -114,7 +110,6 @@ public class FlagFinder {
 
     private static void saveFileToArchive(Path sourceFile, String fileName) {
         try {
-            Path targetPath = Path.of(FLAGS_ARCHIVE_DIR + fileName);
             String timeStamp = String.valueOf(System.currentTimeMillis());
             String uniqueFileName = timeStamp + "_" + fileName;
             Path uniqueTargetPath = Path.of(FLAGS_ARCHIVE_DIR + uniqueFileName);

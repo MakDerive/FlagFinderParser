@@ -33,22 +33,12 @@ public class Downloader {
     public void downoadFiles() {
 
         try {
-            Files.createDirectories(Paths.get(DOWNLOAD_DIR));
-
             Set<String> fileUrls = extractFileLinks(BASE_URL);
-
-            int processed = 0;
             for (String fileUrl : fileUrls) {
-                try {
-                    String fileName = getFileNameFromUrl(fileUrl);
-                    downloadFile(fileUrl, DOWNLOAD_DIR);
-
-                } catch (Exception e) {
-                    continue;
-                }
+                downloadFile(fileUrl,DOWNLOAD_DIR);
             }
-
         } catch (Exception e) {
+            //System.out.println(e.getMessage());
         }
 
     }
@@ -61,13 +51,7 @@ public class Downloader {
 
         for (Element link : fileLinks) {
             String href = link.attr("href");
-            if (!href.startsWith("http")) {
-                if (href.startsWith("/")) {
-                    href = new URL(new URL(url), href).toString();
-                } else {
-                    href = url + (url.endsWith("/") ? "" : "/") + href;
-                }
-            }
+            href = url + href;
             href = href.replace("http://194.87.94.159/share/?token=" + token,"http://194.87.94.159/share/");
             links.add(href);
         }
@@ -96,12 +80,10 @@ public class Downloader {
 
     private String getFileNameFromUrl(String url) {
         try {
-            URL urlObj = new URL(url);
-            String path = urlObj.getPath();
-            String fileName = path.substring(path.lastIndexOf('/') + 1);
+            String fileName = url.substring(url.lastIndexOf('/') + 1);
             return URLDecoder.decode(fileName, StandardCharsets.UTF_8.name());
         } catch (Exception e) {
-            String fileName = url.contains("/") ? url.substring(url.lastIndexOf('/') + 1) : url;
+            String fileName =  url.substring(url.lastIndexOf('/') + 1);
             try {
                 return URLDecoder.decode(fileName, StandardCharsets.UTF_8.name());
             } catch (Exception ex) {
@@ -110,7 +92,6 @@ public class Downloader {
         }
     }
 
-    //PARSER
 
 
 
